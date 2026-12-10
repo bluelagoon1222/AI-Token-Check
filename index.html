@@ -662,5 +662,43 @@ fetch('data/dashboard.json?ts='+Date.now()).then(r=>{ if(!r.ok) throw new Error(
  .then(render)
  .catch(e=>{ console.error(e); $('asof').innerHTML='<span>데이터 파일 없음 — Actions 첫 실행 필요</span>'; });
 </script>
+<!-- sj-tour: 사용법 안내 (공용 /tour/tour.js) -->
+<script>
+window.SJ_TOUR={key:'ai-token',
+page:()=>{const b=document.querySelector('.tabs .tab[aria-selected="true"]');return b?b.dataset.p:'today'},
+pages:{
+today:{label:'📊 오늘',steps:[
+{sel:'#signal',k:'경보',h:'오늘의 경보 신호',p:'정상 · 주의 · 적색 경보 중 하나로 표시합니다. 큰 단가 인하나 중국 신모델 급부상처럼 AI 인프라주에 영향을 줄 이벤트가 감지되면 바뀝니다.'},
+{sel:'.tabs',k:'화면',h:'8개 화면 탭',p:'오늘 · 이벤트 경보 · 토큰 사용량 · 점유율 · 단가 · 코스피·메모리 연동 · 한·일 종목 · 원문 사이트. 화면마다 처음 들어가면 짧은 안내가 나옵니다.'},
+{sel:'#kpis',k:'핵심',h:'핵심 4지표',p:'일 토큰 사용량, 7일 합계 전주 대비, 중국 모델 점유율, 코스피입니다.'},
+{sel:'.card:has(#summary)',k:'요약',h:'오늘의 변화 요약',p:'자동 생성 문장입니다. 수치마다 확정/추정이 구분돼 있습니다.'}]},
+alerts:{label:'🚨 이벤트 경보',steps:[
+{sel:'#alertList',k:'경보',h:'오늘 감지된 경보',p:'오늘 규칙에 걸린 이벤트입니다.'},
+{sel:'.card:has(#evBody)',k:'이력',h:'이벤트 이력과 시장 반응',p:'과거 같은 종류의 이벤트 이후 주가가 어떻게 움직였는지 봅니다. 위 [감지 규칙] 표에서 적색·주의 조건을 확인하세요.'}]},
+tokens:{label:'🔥 토큰 사용량',steps:[
+{sel:'.card:has(#cTok)',k:'일별',h:'일별 토큰 사용량',p:'OpenRouter(여러 AI 모델을 한곳에서 쓰는 중개 서비스) 기준 일별 사용량입니다.'},
+{sel:'.card:has(#cWk)',k:'주간',h:'주간 증가율',p:'빨강은 증가, 파랑은 감소입니다.'},
+{sel:'.card:has(#tmBody)',k:'순위',h:'모델별 사용량 순위',p:'가장 많이 쓰인 모델 순위입니다.'}]},
+share:{label:'🌏 점유율',steps:[
+{sel:'#mixMode',k:'보기',h:'비중 · 절대량',p:'국가별 추이를 비중(%)으로 볼지 절대량(토큰)으로 볼지 고릅니다.'},
+{sel:'.card:has(#cVendor)',k:'개발사',h:'개발사별 사용 추이',p:'상위 9개 개발사의 주간 비중입니다.'},
+{sel:'.card:has(#cShare)',k:'미·중',h:'미국 vs 중국 점유율',p:'모델 개발국 기준 미국·중국 점유율(7일 평균)입니다.'}]},
+price:{label:'💲 단가',steps:[
+{sel:'#priceKpis',k:'요약',h:'단가 요약',p:'토큰가중 평균 단가(전체·미국·중국)와 미국÷중국 단가 배수입니다.'},
+{sel:'.card:has(#cScatter)',k:'가성비',h:'가성비 맵',p:'가로 단가, 세로 사용량입니다. 싸면서 많이 쓰이는 모델을 찾습니다.'},
+{sel:'.card:has(#pmBody)',k:'변동',h:'가격 변동 (±20% 이상)',p:'단가가 크게 바뀐 모델 목록입니다. 큰 인하는 경보 조건이 될 수 있습니다.'}]},
+corr:{label:'🔗 코스피·메모리 연동',steps:[
+{sel:'#memVerdict',k:'판정',h:'연동 판정',p:'중국 모델 점유율과 각 대상(메모리주 등) 사이에서 가장 강한 상관계수와 그 시차를 보여 줍니다. 0 아래면 점유율이 오를 때 주가가 내린 관계입니다.'},
+{sel:'.card:has(#cBody)',k:'상관',h:'선행 · 동행 상관표',p:'토큰 지표가 주가보다 먼저 움직이는지(선행), 같이 움직이는지(동행) 상관계수로 봅니다. 상관은 인과가 아닙니다.'}]},
+stocks:{label:'🏭 한·일 종목',steps:[
+{sel:'.card:has(table.hm)',k:'매트릭스',h:'상관 매트릭스',p:'한·일 AI 인프라 종목과 토큰 지표 사이의 상관계수 표입니다.'},
+{sel:'#anCard',k:'분석기',h:'산점도 분석기',p:'종목·지표·시차를 고르면 산점도와 통계가 바뀝니다.'},
+{sel:'#layerChips',k:'레이어',h:'레이어별 주가',p:'지수와 종목 레이어, 기간을 골라 주가(기간 시작=100)를 비교합니다.'}]},
+sites:{label:'🌐 원문 사이트',steps:[
+{sel:'#sites',k:'바로가기',h:'원문 사이트 바로가기',p:'데이터 원천 사이트와 볼 때 체크할 점입니다. 영문 사이트는 위 \'크롬 자동번역 1회 설정\'을 해 두면 편합니다.'}]}
+}};
+</script>
+<script src="/tour/tour.js?v=1" defer></script>
+<!-- /sj-tour -->
 </body>
 </html>
